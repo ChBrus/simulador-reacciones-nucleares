@@ -1,10 +1,11 @@
 /* ==========================================================================
-   COMPONENTE: CANVAS VISUAL DE REACCIONES Y CONTROLES
+   COMPONENTE: CANVAS VISUAL Y CONTROLES (TEMA SUAVE BLANCO Y VERDE FIME)
    ========================================================================== */
 
 .canvas-section {
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.75rem;
   margin-bottom: 2rem;
+  background: #ffffff;
   position: relative;
   overflow: hidden;
 }
@@ -15,34 +16,38 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1.5px solid #f1f5f9;
 }
 
 .canvas-title {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 800;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: var(--cyan-primary);
+  color: var(--fime-green-dark);
+}
+
+.canvas-title svg {
+  color: var(--fime-green-light);
 }
 
 .canvas-controls-group {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.65rem;
 }
 
 .canvas-wrapper {
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border-color);
-  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 4px 20px rgba(0, 0, 0, 0.4);
-  background: #070b14;
+  border: 1.5px solid var(--border-color);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.02), var(--shadow-sm);
+  background: #ffffff;
   position: relative;
   display: flex;
   justify-content: center;
@@ -66,60 +71,70 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem;
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 0.82rem;
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1.5px solid #f1f5f9;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
+  font-weight: 500;
 }
 
 .legend-dot {
-  width: 12px;
-  height: 12px;
+  width: 13px;
+  height: 13px;
   border-radius: var(--radius-full);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .legend-dot.proton {
-  background: radial-gradient(circle, #ff6b6b 20%, #b30006 100%);
-  box-shadow: 0 0 6px rgba(255, 59, 48, 0.6);
+  background: radial-gradient(circle, #ff6b6b 20%, #dc2626 100%);
 }
 
 .legend-dot.neutron {
-  background: radial-gradient(circle, #70b8ff 20%, #0052a3 100%);
-  box-shadow: 0 0 6px rgba(0, 132, 255, 0.6);
+  background: radial-gradient(circle, #38bdf8 20%, #0284c7 100%);
 }
 
 .legend-dot.electron {
-  background: radial-gradient(circle, #ffeaa7 20%, #ffd60a 100%);
-  box-shadow: 0 0 6px rgba(255, 214, 10, 0.6);
+  background: radial-gradient(circle, #fde047 20%, #d97706 100%);
 }
 
 .legend-dot.gamma {
-  background: linear-gradient(90deg, #ffd60a, #ff3b30);
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
 }
 
 /* Toggle Switch para Electrones */
 .switch-label {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.82rem;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
+  background: #f8fafc;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  transition: all 0.15s;
+}
+
+.switch-label:hover {
+  background: var(--fime-green-soft);
+  color: var(--fime-green-dark);
 }
 
 .switch-input {
   appearance: none;
-  width: 36px;
-  height: 20px;
-  background: rgba(255, 255, 255, 0.15);
+  width: 34px;
+  height: 18px;
+  background: #cbd5e1;
   border-radius: var(--radius-full);
   position: relative;
   cursor: pointer;
@@ -130,17 +145,18 @@
 .switch-input::before {
   content: '';
   position: absolute;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   top: 2px;
   left: 2px;
   background: #ffffff;
   transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .switch-input:checked {
-  background: var(--cyan-primary);
+  background: var(--fime-green-light);
 }
 
 .switch-input:checked::before {

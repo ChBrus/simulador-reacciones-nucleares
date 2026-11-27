@@ -1,50 +1,62 @@
 /* ==========================================================================
    VARIABLES GLOBALES Y RESET
-   Simulador de Reacciones Nucleares - Física Moderna FIME
+   Simulador de Reacciones Nucleares - Tema FIME UANL (Verde y Blanco)
    ========================================================================== */
 
 :root {
-  /* Paleta de colores Dark Nuclear Lab */
-  --bg-primary: #070b14;
-  --bg-secondary: #0d1527;
-  --bg-card: rgba(18, 28, 51, 0.75);
-  --bg-card-hover: rgba(28, 42, 75, 0.85);
-  --bg-card-glass: rgba(13, 21, 39, 0.65);
+  /* Identidad FIME UANL: Verde y Blanco */
+  --fime-green: #006837;
+  --fime-green-light: #00913f;
+  --fime-green-dark: #004d25;
+  --fime-green-soft: #edf7f2;
+  --fime-green-tint: rgba(0, 104, 55, 0.08);
+  --fime-green-border: #b8e6cd;
+  --fime-gold: #f59e0b;
+  --fime-gold-soft: #fef3c7;
 
-  --border-color: rgba(56, 189, 248, 0.18);
-  --border-color-hover: rgba(56, 189, 248, 0.45);
-  --border-glow: rgba(56, 189, 248, 0.25);
+  /* Fondos Limpios y Claros */
+  --bg-primary: #f6f8fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f8fafc;
+  --bg-card-hover: #f1f7f4;
 
-  /* Acentos de Física */
-  --cyan-primary: #38bdf8;
-  --cyan-glow: rgba(56, 189, 248, 0.35);
-  --blue-particle: #0ea5e9;
+  /* Bordes suaves */
+  --border-color: #e2e8f0;
+  --border-color-hover: #00913f;
+  --border-focus: rgba(0, 145, 63, 0.25);
+
+  /* Acentos de Partículas */
   --red-proton: #ef4444;
-  --red-glow: rgba(239, 68, 68, 0.35);
-  --amber-energy: #f59e0b;
-  --emerald-success: #10b981;
-  --violet-quantum: #a855f7;
+  --red-proton-soft: #fef2f2;
+  --blue-neutron: #0284c7;
+  --blue-neutron-soft: #f0f9ff;
+  --amber-electron: #d97706;
+  --purple-quantum: #7c3aed;
+  --purple-soft: #f5f3ff;
 
-  /* Textos */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  /* Textos nítidos y legibles */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
   --text-muted: #64748b;
-  --text-inverse: #070b14;
+  --text-light: #94a3b8;
+  --text-white: #ffffff;
 
-  /* Sombras y desenfoques */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.55);
-  --shadow-neon: 0 0 15px rgba(56, 189, 248, 0.25);
+  /* Sombras suaves y amigables */
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 77, 37, 0.03);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 77, 37, 0.04);
+  --shadow-green: 0 4px 14px rgba(0, 104, 55, 0.25);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
 
   /* Tipografía */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: 'Fira Code', 'JetBrains Mono', Consolas, Monaco, monospace;
+  --font-mono: 'Fira Code', 'JetBrains Mono', Consolas, monospace;
 }
 
 *, *::before, *::after {
@@ -60,78 +72,89 @@ body {
   min-height: 100vh;
   line-height: 1.5;
   background-image: 
-    radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.07) 0%, transparent 40%);
+    radial-gradient(circle at 10% 5%, rgba(0, 145, 63, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(2, 132, 199, 0.03) 0%, transparent 40%);
   background-attachment: fixed;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem 1rem;
+  padding: 1.25rem 1rem 3.5rem 1rem;
 }
 
-/* Enlaces y botones base */
+/* Enlaces */
 a {
-  color: var(--cyan-primary);
+  color: var(--fime-green-light);
   text-decoration: none;
-  transition: color 0.2s ease;
+  font-weight: 500;
+  transition: color 0.15s ease;
 }
 
 a:hover {
+  color: var(--fime-green-dark);
   text-decoration: underline;
 }
 
+/* Botones base */
 button {
   font-family: inherit;
   cursor: pointer;
   border: none;
   outline: none;
-  transition: all 0.2s ease;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 input, select {
   font-family: inherit;
-  border: 1px solid var(--border-color);
-  background: rgba(15, 23, 42, 0.8);
+  border: 1.5px solid var(--border-color);
+  background: #ffffff;
   color: var(--text-primary);
   border-radius: var(--radius-sm);
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s, box-shadow 0.18s;
 }
 
 input:focus, select:focus {
-  border-color: var(--cyan-primary);
-  box-shadow: 0 0 0 2px var(--cyan-glow);
+  border-color: var(--fime-green-light);
+  box-shadow: 0 0 0 3px var(--border-focus);
 }
 
-/* Clases utilitarias */
+/* Tarjetas y paneles limpios */
 .glass-panel {
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-panel:hover {
   box-shadow: var(--shadow-md);
 }
 
+/* Botones principales con verde FIME */
 .glow-btn {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, var(--fime-green-light) 0%, var(--fime-green) 100%);
   color: #ffffff;
-  padding: 0.55rem 1.1rem;
+  padding: 0.6rem 1.2rem;
   border-radius: var(--radius-md);
   font-weight: 600;
+  font-size: 0.9rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 2px 10px rgba(2, 132, 199, 0.3);
+  box-shadow: var(--shadow-green);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .glow-btn:hover {
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, #00a84a 0%, var(--fime-green-light) 100%);
+  box-shadow: 0 6px 18px rgba(0, 104, 55, 0.35);
   transform: translateY(-1px);
 }
 
@@ -140,60 +163,65 @@ input:focus, select:focus {
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  padding: 0.5rem 0.9rem;
+  background: #ffffff;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-color);
+  padding: 0.55rem 1rem;
   border-radius: var(--radius-md);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.88rem;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.45rem;
+  box-shadow: var(--shadow-xs);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--cyan-primary);
-  color: #ffffff;
+  background: var(--fime-green-soft);
+  border-color: var(--fime-green-light);
+  color: var(--fime-green-dark);
 }
 
+/* Badges e indicadores suaves */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .badge-success {
-  background: rgba(16, 185, 129, 0.15);
-  color: #34d399;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background: var(--fime-green-soft);
+  color: var(--fime-green-dark);
+  border: 1px solid var(--fime-green-border);
 }
 
 .badge-danger {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
-  border: 1px solid rgba(239, 68, 68, 0.3);
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
 }
 
 .badge-info {
-  background: rgba(56, 189, 248, 0.15);
-  color: var(--cyan-primary);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
 }
 
 .badge-amber {
-  background: rgba(245, 158, 11, 0.15);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
 }
 
-/* Iconos sencillos con SVG o símbolos */
+/* Iconos */
 .icon {
-  width: 1.1em;
-  height: 1.1em;
+  width: 1.15em;
+  height: 1.15em;
   vertical-align: -0.15em;
   fill: currentColor;
 }

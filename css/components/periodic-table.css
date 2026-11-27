@@ -1,5 +1,5 @@
 /* ==========================================================================
-   COMPONENTE: MODAL TABLA PERIÓDICA INTERACTIVA
+   COMPONENTE: MODAL TABLA PERIÓDICA INTERACTIVA (TEMA SUAVE BLANCO)
    ========================================================================== */
 
 .modal-backdrop {
@@ -8,16 +8,16 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(4, 7, 15, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
   padding: 1rem;
 }
 
@@ -30,13 +30,19 @@
   width: 100%;
   max-width: 1080px;
   max-height: 92vh;
-  background: var(--bg-secondary);
+  background: #ffffff;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8), 0 0 25px var(--cyan-glow);
+  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalIn {
+  from { transform: scale(0.97); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .modal-header {
@@ -44,8 +50,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.1rem 1.5rem;
-  border-bottom: 1px solid var(--border-color);
-  background: rgba(15, 23, 42, 0.7);
+  border-bottom: 1.5px solid #f1f5f9;
+  background: #ffffff;
 }
 
 .modal-title-wrap {
@@ -57,14 +63,18 @@
 .modal-title {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--fime-green-dark);
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
+.modal-title svg {
+  color: var(--fime-green-light);
+}
+
 .modal-subtitle {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
 }
 
@@ -75,31 +85,39 @@
 }
 
 .element-search-input {
-  width: 200px;
-  padding: 0.45rem 0.8rem;
+  width: 220px;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--radius-md);
-  font-size: 0.85rem;
+  font-size: 0.88rem;
+  border: 1.5px solid var(--border-color);
+  background: #f8fafc;
+}
+
+.element-search-input:focus {
+  background: #ffffff;
+  border-color: var(--fime-green-light);
 }
 
 .modal-close-btn {
-  background: transparent;
-  color: var(--text-secondary);
+  background: #f1f5f9;
+  color: var(--text-muted);
   font-size: 1.5rem;
   line-height: 1;
-  padding: 0.2rem 0.5rem;
+  padding: 0.25rem 0.6rem;
   border-radius: var(--radius-sm);
+  transition: all 0.15s;
 }
 
 .modal-close-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  background: #e2e8f0;
 }
 
-/* Selector de Partículas Subatómicas Rápidas */
+/* Selector de Partículas Rápidas */
 .particles-quick-bar {
   padding: 0.75rem 1.5rem;
-  background: rgba(15, 23, 42, 0.9);
-  border-bottom: 1px solid var(--border-color);
+  background: #f8fafc;
+  border-bottom: 1.5px solid #f1f5f9;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -108,83 +126,85 @@
 
 .particles-bar-label {
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  color: var(--cyan-primary);
+  color: var(--fime-green-dark);
   white-space: nowrap;
 }
 
 .particle-chip {
-  padding: 0.35rem 0.75rem;
-  background: rgba(56, 189, 248, 0.08);
-  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.8rem;
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-size: 0.82rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   white-space: nowrap;
+  box-shadow: var(--shadow-xs);
   transition: all 0.15s;
 }
 
 .particle-chip:hover {
-  background: rgba(56, 189, 248, 0.25);
-  border-color: var(--cyan-primary);
+  background: var(--fime-green-soft);
+  border-color: var(--fime-green-light);
+  color: var(--fime-green-dark);
   transform: translateY(-1px);
 }
 
 .particle-chip .chip-symbol {
   font-weight: 800;
-  color: var(--cyan-primary);
+  color: var(--fime-green-light);
 }
 
-/* Contenedor de la Cuadrícula Periódica */
+/* Cuadrícula Periódica */
 .periodic-table-wrapper {
   flex: 1;
   overflow: auto;
   padding: 1.25rem 1.5rem;
+  background: #ffffff;
 }
 
 .periodic-grid {
   display: grid;
   grid-template-columns: repeat(18, minmax(44px, 1fr));
   gap: 4px;
-  min-width: 820px;
+  min-width: 840px;
 }
 
 /* Celda de elemento */
 .element-cell {
   aspect-ratio: 1;
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 3px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   transition: all 0.15s ease;
   user-select: none;
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .element-cell:hover {
-  transform: scale(1.15);
+  transform: scale(1.18);
   z-index: 10;
-  border-color: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  border-color: var(--fime-green-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .element-cell.selected {
-  outline: 2px solid #ffffff;
-  box-shadow: 0 0 16px var(--cyan-primary);
+  outline: 2.5px solid var(--fime-green-light);
+  box-shadow: 0 0 12px rgba(0, 145, 63, 0.35);
 }
 
 .cell-z {
   font-size: 0.65rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(0, 0, 0, 0.55);
   line-height: 1;
 }
 
@@ -193,42 +213,42 @@
   font-weight: 800;
   text-align: center;
   line-height: 1;
-  color: #ffffff;
+  color: #0f172a;
 }
 
 .cell-name {
-  font-size: 0.55rem;
+  font-size: 0.56rem;
+  font-weight: 600;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(0, 0, 0, 0.65);
   line-height: 1;
 }
 
-/* Colores de categorías */
-.cat-alkali { background: rgba(239, 68, 68, 0.25); border-color: rgba(239, 68, 68, 0.5); }
-.cat-alkaline-earth { background: rgba(249, 115, 22, 0.25); border-color: rgba(249, 115, 22, 0.5); }
-.cat-transition { background: rgba(234, 179, 8, 0.2); border-color: rgba(234, 179, 8, 0.4); }
-.cat-post-transition { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.4); }
-.cat-metalloid { background: rgba(20, 184, 166, 0.25); border-color: rgba(20, 184, 166, 0.5); }
-.cat-nonmetal { background: rgba(56, 189, 248, 0.25); border-color: rgba(56, 189, 248, 0.5); }
-.cat-halogen { background: rgba(129, 140, 248, 0.25); border-color: rgba(129, 140, 248, 0.5); }
-.cat-noble-gas { background: rgba(168, 85, 247, 0.25); border-color: rgba(168, 85, 247, 0.5); }
-.cat-lanthanide { background: rgba(236, 72, 153, 0.25); border-color: rgba(236, 72, 153, 0.5); }
-.cat-actinide { background: rgba(244, 63, 94, 0.25); border-color: rgba(244, 63, 94, 0.5); }
+/* Paleta suave de categorías químicas */
+.cat-alkali { background: #fee2e2; border-color: #fca5a5; }
+.cat-alkaline-earth { background: #ffedd5; border-color: #fdba74; }
+.cat-transition { background: #fef3c7; border-color: #fcd34d; }
+.cat-post-transition { background: #dcfce7; border-color: #86efac; }
+.cat-metalloid { background: #ccfbf1; border-color: #5eead4; }
+.cat-nonmetal { background: #e0f2fe; border-color: #7dd3fc; }
+.cat-halogen { background: #ede9fe; border-color: #c4b5fd; }
+.cat-noble-gas { background: #fae8ff; border-color: #f0abfc; }
+.cat-lanthanide { background: #fce7f3; border-color: #f9a8d4; }
+.cat-actinide { background: #ffe4e6; border-color: #fda4af; }
 
-/* Separador de lantánidos y actínidos */
 .periodic-spacer {
   grid-column: 1 / -1;
-  height: 12px;
+  height: 10px;
 }
 
-/* Barra inferior con elemento previsualizado */
+/* Pie del modal */
 .modal-footer {
-  padding: 0.85rem 1.5rem;
-  background: rgba(15, 23, 42, 0.9);
-  border-top: 1px solid var(--border-color);
+  padding: 1rem 1.5rem;
+  background: #f8fafc;
+  border-top: 1.5px solid #f1f5f9;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -242,13 +262,22 @@
 }
 
 .preview-symbol-big {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 800;
-  color: var(--cyan-primary);
+  color: var(--fime-green-dark);
   font-family: var(--font-mono);
+  background: #ffffff;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
 }
 
 .preview-details {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }

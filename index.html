@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reacciones Nucleares | Simulador</title>
-  <meta name="description" content="Simulador interactivo de reacciones nucleares para Física Moderna - FIME UANL. Verificación de leyes de conservación, cálculo del valor Q, notación abreviada y visualización cuántica en Canvas.">
+  <title>Reacciones Nucleares | Simulador - FIME UANL</title>
+  <meta name="description" content="Simulador interactivo y didáctico de reacciones nucleares para Física Moderna - FIME UANL. Verificación de leyes de conservación, cálculo del valor Q y visualización cuántica en Canvas.">
   
   <!-- Tipografía Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Estilos Modulares -->
+  <!-- Estilos Modulares Tema FIME (Verde y Blanco) -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/reaction.css">
@@ -22,11 +22,11 @@
 <body>
 
   <div class="container">
-    <!-- Header Principal -->
-    <header class="app-header glass-panel">
+    <!-- Header Principal con Identidad FIME UANL -->
+    <header class="app-header">
       <div class="brand-section">
-        <div class="brand-logo" title="Simulador de Física Nuclear">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="brand-logo" title="Facultad de Ingeniería Mecánica y Eléctrica">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"></ellipse>
             <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(90 12 12)"></ellipse>
@@ -34,10 +34,10 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">Reacciones Nucleares | Simulador</h1>
+          <h1 class="brand-title">Reacciones Nucleares | <span>Simulador</span></h1>
           <p class="brand-subtitle">
+            <span class="badge-inst">FIME UANL</span>
             <span>Física Moderna</span> • 
-            <span>FIME UANL</span> • 
             <span>Dr. Aldo Raudel Martínez Moreno</span>
           </p>
         </div>
@@ -46,22 +46,22 @@
       <div class="header-controls">
         <div class="preset-dropdown">
           <select id="preset-selector" class="preset-select" title="Cargar Problema o Reacción de Ejemplo">
-            <option value="" disabled selected>⚡ Cargar Problema / Ejemplo...</option>
-            <optgroup label="Problemas de Clase (Presentación FIME)">
+            <option value="" disabled selected>📖 Seleccionar Problema de Clase...</option>
+            <optgroup label="Problemas de la Presentación (FIME)">
               <option value="prob-1">Problema 1: Rutherford (¹⁴₇N + ⁴₂He → ¹₁H + ?)</option>
               <option value="prob-2">Problema 2: Identificar bala (¹⁰₅B + ? → ¹³₆C + ¹₁H)</option>
               <option value="prob-3">Problema 3: Forma abreviada (²⁷₁₃Al + ¹₀n → ²⁴₁₁Na + ⁴₂He)</option>
               <option value="prob-4">Problema 4: Completar con forma abr. [²⁷₁₃Al(α, n)Y]</option>
               <option value="prob-5">Problema 5: ¿Es isótopo? [¹⁶₈O(d, p)¹⁷₈O]</option>
             </optgroup>
-            <optgroup label="Reacciones Famosas">
+            <optgroup label="Reacciones Energéticas Clásicas">
               <option value="fusion-dt">Fusión Deuterio-Tritio (²₁H + ³₁H → ⁴₂He + ¹₀n)</option>
               <option value="fission-u235">Fisión del Uranio-235 (²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n)</option>
             </optgroup>
           </select>
         </div>
 
-        <button id="btn-team-info" class="btn-secondary" title="Ver integrantes del equipo y créditos">
+        <button id="btn-team-info" class="btn-secondary" title="Ver integrantes del equipo de FIME">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle cx="9" cy="7" r="4"></circle>
@@ -76,14 +76,20 @@
     <!-- Editor Interactivo de la Reacción -->
     <section class="reaction-builder-container glass-panel">
       <div class="reaction-builder-header">
-        <div class="reaction-title-badge">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-          </svg>
-          Ecuación Nuclear Editable
+        <div>
+          <div class="reaction-title-badge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            Ecuación Nuclear
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+            Edita los números A y Z, o presiona el símbolo químico para abrir la tabla periódica.
+          </p>
         </div>
+
         <div class="reaction-actions-top">
-          <button id="btn-solve-unknown" class="glow-btn btn-solve-unknown" title="Resolver incógnita o balancear automáticamente">
+          <button id="btn-solve-unknown" class="glow-btn btn-solve-unknown" title="Resolver automáticamente el elemento faltante según la conservación">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"></circle>
               <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
@@ -91,7 +97,7 @@
             </svg>
             Resolver Incógnita (?)
           </button>
-          <button id="btn-add-unknown" class="btn-secondary" title="Añadir una incógnita '?' a la reacción">
+          <button id="btn-add-unknown" class="btn-secondary" title="Añadir una incógnita '?' para resolver en clase">
             + Añadir Incógnita (?)
           </button>
           <button id="btn-swap-sides-top" class="btn-secondary" title="Invertir reactivos y productos">
@@ -111,7 +117,7 @@
         <!-- Reactivos (Lado Izquierdo) -->
         <div class="reaction-side">
           <div class="reaction-side-header">
-            <span>REACTIVOS (Blanco + Proyectil)</span>
+            <span>REACTIVOS (Blanco y Bala)</span>
             <span id="reactants-summary-badge" class="badge badge-info">ΣZ: 0 | ΣA: 0</span>
           </div>
 
@@ -124,7 +130,7 @@
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
-            Añadir Reactivo
+            + Añadir Reactivo
           </button>
         </div>
 
@@ -145,7 +151,7 @@
         <!-- Productos (Lado Derecho) -->
         <div class="reaction-side">
           <div class="reaction-side-header">
-            <span>PRODUCTOS (Núcleo + Partícula)</span>
+            <span>PRODUCTOS (Núcleo y Partícula)</span>
             <span id="products-summary-badge" class="badge badge-info">ΣZ: 0 | ΣA: 0</span>
           </div>
 
@@ -158,7 +164,7 @@
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
-            Añadir Producto
+            + Añadir Producto
           </button>
         </div>
       </div>
@@ -168,8 +174,9 @@
     <section class="canvas-section glass-panel">
       <div class="canvas-toolbar">
         <div class="canvas-title">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8"></polygon>
           </svg>
           Simulación Visual en Canvas
         </div>
@@ -198,15 +205,15 @@
             Reiniciar
           </button>
 
-          <label class="switch-label" title="Mostrar u ocultar los orbitales y electrones">
+          <label class="switch-label" title="Mostrar u ocultar los electrones en orbitales">
             <input type="checkbox" id="toggle-electrons" class="switch-input" checked>
             Electrones (e⁻)
           </label>
 
-          <select id="speed-selector" class="preset-select" style="padding: 0.45rem 1.6rem 0.45rem 0.6rem; font-size: 0.82rem;" title="Velocidad de simulación">
-            <option value="0.5">0.5x</option>
-            <option value="1.0" selected>1.0x</option>
-            <option value="2.0">2.0x</option>
+          <select id="speed-selector" class="preset-select" style="padding: 0.45rem 1.6rem 0.45rem 0.65rem; font-size: 0.82rem;" title="Velocidad de simulación">
+            <option value="0.5">Velocidad: 0.5x</option>
+            <option value="1.0" selected>Velocidad: 1.0x</option>
+            <option value="2.0">Velocidad: 2.0x</option>
           </select>
         </div>
       </div>
@@ -216,7 +223,7 @@
         <canvas id="reaction-canvas"></canvas>
       </div>
 
-      <!-- Leyenda de partículas visuales -->
+      <!-- Leyenda amigable de partículas -->
       <div class="canvas-legend">
         <div class="legend-item">
           <span class="legend-dot proton"></span>
@@ -286,7 +293,7 @@
         <div class="q-value-display">
           <div class="q-main-metric">
             <div>
-              <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">VALOR ENERGÉTICO Q</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">VALOR ENERGÉTICO Q</div>
               <div id="q-value-number" class="q-value-number exoergic">+0.000 MeV</div>
             </div>
             <span id="q-nature-badge" class="badge badge-success">Exoérgica</span>
@@ -318,17 +325,18 @@
             <span><strong>y (Emitida):</strong> <span id="not-emitted">-</span></span>
             <span><strong>Y (Núcleo):</strong> <span id="not-residual">-</span></span>
           </div>
-          <div style="font-size: 0.78rem; color: var(--cyan-primary); font-style: italic; margin-top: 0.2rem;" id="spoken-notation-text">
+          <div style="font-size: 0.8rem; color: var(--fime-green-dark); font-style: italic; margin-top: 0.2rem;" id="spoken-notation-text">
             "Nitrógeno-14 bombardeado con alfa, emite un protón y produce oxígeno-17"
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Footer Elegante -->
-    <footer style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 2rem;">
-      <p>Simulador de Reacciones Nucleares • Materia: Física Moderna • Facultad de Ingeniería Mecánica y Eléctrica (FIME - UANL)</p>
-      <p style="margin-top: 4px;">Equipo: Jesús Jared Quiñones Fuentes (2106450) • Violeta Anahí González Pérez (2143482) • Christopher Bruno Carrillo Pulido (2271575)</p>
+    <!-- Footer Institucional FIME -->
+    <footer style="text-align: center; font-size: 0.82rem; color: var(--text-secondary); margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+      <p style="font-weight: 600; color: var(--fime-green-dark);">Facultad de Ingeniería Mecánica y Eléctrica (FIME - UANL)</p>
+      <p style="margin-top: 3px;">Física Moderna • Dr. Aldo Raudel Martínez Moreno • Grupo: 027</p>
+      <p style="margin-top: 3px; color: var(--text-muted);">Equipo 3: Jesús Jared Quiñones Fuentes (2106450) • Violeta Anahí González Pérez (2143482) • Christopher Bruno Carrillo Pulido (2271575)</p>
     </footer>
   </div>
 
@@ -356,7 +364,7 @@
 
       <!-- Barra de Partículas Rápidas -->
       <div class="particles-quick-bar">
-        <span class="particles-bar-label">Partículas Rápidas:</span>
+        <span class="particles-bar-label">Partículas:</span>
         <button class="particle-chip" data-particle="alpha">
           <span class="chip-symbol">α</span> Partícula Alfa (⁴₂He)
         </button>
@@ -395,12 +403,13 @@
         <div class="preview-info">
           <div id="preview-symbol" class="preview-symbol-big">H</div>
           <div class="preview-details">
-            <strong id="preview-name">Hidrógeno</strong> (Z = <span id="preview-z">1</span>, A común = <span id="preview-a">1</span>, Masa = <span id="preview-mass">1.008 u</span>)
-            <div id="preview-cat" style="font-size: 0.75rem; color: var(--cyan-primary);">No metal</div>
+            <strong id="preview-name" style="font-size: 1rem; color: var(--text-primary);">Hidrógeno</strong> 
+            (Z = <span id="preview-z">1</span>, A común = <span id="preview-a">1</span>, Masa = <span id="preview-mass">1.008 u</span>)
+            <div id="preview-cat" style="font-size: 0.78rem; font-weight: 600; color: var(--fime-green-dark); margin-top: 2px;">No metal</div>
           </div>
         </div>
         <button id="btn-select-element" class="glow-btn">
-          Insertar Elemento
+          Insertar en Reacción
         </button>
       </div>
     </div>
@@ -410,13 +419,13 @@
   <div id="team-modal" class="team-modal-backdrop">
     <div class="team-card">
       <div class="team-card-header">
-        <h3 style="font-size: 1.2rem; color: #ffffff;">Física Moderna • Equipo 3</h3>
+        <h3>Física Moderna • Equipo 3</h3>
         <button id="btn-close-team" class="team-close-btn">&times;</button>
       </div>
-      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
-        Facultad de Ingeniería Mecánica y Eléctrica (FIME)<br>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.75rem; line-height: 1.5;">
+        <strong>Facultad de Ingeniería Mecánica y Eléctrica (FIME)</strong><br>
         Universidad Autónoma de Nuevo León (UANL)<br>
-        <strong>Docente:</strong> Dr. Aldo Raudel Martínez Moreno • <strong>Grupo:</strong> 027
+        <strong>Profesor:</strong> Dr. Aldo Raudel Martínez Moreno • <strong>Grupo:</strong> 027
       </p>
 
       <table class="team-table">

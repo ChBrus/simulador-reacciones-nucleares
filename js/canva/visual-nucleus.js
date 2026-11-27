@@ -1,7 +1,6 @@
 /**
- * Visual Nucleus & Atomic Model
- * Genera la geometría y el renderizado 2D/3D de los nucleones (protones, neutrones)
- * y orbitales electrónicos de cada elemento o partícula.
+ * Visual Nucleus & Atomic Model - Tema Claro FIME
+ * Renderizado de nucleones (protones, neutrones) y orbitales electrónicos.
  */
 
 export class VisualAtom {
@@ -22,41 +21,30 @@ export class VisualAtom {
     this.particleId = entity.particleId || null;
     this.count = entity.count || 1;
 
-    // Calcular número de protones y neutrones
     this.protonsCount = Math.max(0, this.z);
     this.neutronsCount = Math.max(0, this.a - this.z);
     this.electronsCount = Math.max(0, this.z);
 
-    // Generar posiciones fijas relativas de nucleones
     this.nucleons = this.generateNucleons(this.protonsCount, this.neutronsCount);
-
-    // Configurar capas electrónicas (Modelo de Bohr: 2, 8, 18, 32...)
     this.electronShells = this.calculateElectronShells(this.electronsCount);
 
-    // Ángulos iniciales para los electrones
     this.electronAngles = this.electronShells.map(shell =>
       Array.from({ length: shell.count }, (_, i) => (i * 2 * Math.PI) / shell.count)
     );
   }
 
-  /**
-   * Genera posiciones 3D proyectadas a 2D para protones y neutrones
-   * utilizando una espiral de Fibonacci esférica / empaquetamiento nuclear
-   */
   generateNucleons(numProtons, numNeutrons) {
     if (this.isUnknown) return [];
 
     const total = numProtons + numNeutrons;
     if (total === 0) return [];
 
-    // Límite representativo para núcleos masivos para evitar saturar el canvas (ej. Uranio 235)
     const maxVisual = Math.min(total, 60);
     const scaleFactor = total > maxVisual ? maxVisual / total : 1;
 
     const visProtons = Math.round(numProtons * scaleFactor);
     const visNeutrons = maxVisual - visProtons;
 
-    // Crear lista mezclada alternada de nucleones
     const types = [];
     let pLeft = visProtons, nLeft = visNeutrons;
     while (pLeft > 0 || nLeft > 0) {
@@ -69,12 +57,11 @@ export class VisualAtom {
       }
     }
 
-    // Radio del núcleo aproximado: R proporcional a A^(1/3)
-    const baseRadius = 6.5; // tamaño de cada nucleón
+    const baseRadius = 6.5;
     const nuclearRadius = baseRadius * (Math.cbrt(total) * 1.5 + 0.5);
 
     const nucleons = [];
-    const phi = (1 + Math.sqrt(5)) / 2; // Golden ratio
+    const phi = (1 + Math.sqrt(5)) / 2;
 
     for (let i = 0; i < types.length; i++) {
       if (types.length === 1) {
@@ -88,12 +75,10 @@ export class VisualAtom {
         continue;
       }
 
-      // Distribución esférica de Fibonacci
-      const y = 1 - (i / (types.length - 1)) * 2; // de 1 a -1
+      const y = 1 - (i / (types.length - 1)) * 2;
       const radiusAtY = Math.sqrt(1 - y * y);
       const theta = 2 * Math.PI * i / phi;
 
-      // Distribuir en diferentes capas radiales internas y superficiales
       const layerDist = Math.pow((i + 1) / types.length, 0.5) * nuclearRadius;
       const x = Math.cos(theta) * radiusAtY * layerDist;
       const z = Math.sin(theta) * radiusAtY * layerDist;
@@ -111,12 +96,9 @@ export class VisualAtom {
     return nucleons;
   }
 
-  /**
-   * Distribución electrónica por niveles de energía (Bohr: 2, 8, 18, 32...)
-   */
   calculateElectronShells(electrons) {
     if (this.isParticle && this.entity.id !== 'beta_minus') {
-      return []; // Las partículas nucleares puras no muestran orbitales
+      return [];
     }
 
     const capacities = [2, 8, 18, 32, 32, 18, 8];
@@ -129,8 +111,8 @@ export class VisualAtom {
       shells.push({
         shellIndex: i + 1,
         count: count,
-        radius: 36 + i * 16, // radio de la órbita
-        speed: (0.035 / (i + 1)) * (i % 2 === 0 ? 1 : -1) // velocidad y sentido alternado
+        radius: 36 + i * 16,
+        speed: (0.035 / (i + 1)) * (i % 2 === 0 ? 1 : -1)
       });
       remaining -= count;
     }
@@ -138,13 +120,9 @@ export class VisualAtom {
     return shells;
   }
 
-  /**
-   * Actualiza la rotación de nucleones y electrones por cuadro
-   */
   updateAnimation(deltaTime = 1) {
     this.rotationAngle += 0.008 * deltaTime;
 
-    // Rotar electrones
     this.electronShells.forEach((shell, sIdx) => {
       if (this.electronAngles[sIdx]) {
         for (let i = 0; i < this.electronAngles[sIdx].length; i++) {
@@ -154,63 +132,55 @@ export class VisualAtom {
     });
   }
 
-  /**
-   * Renderiza el átomo / partícula en el canvas en la posición (cx, cy)
-   */
   draw(ctx, cx, cy, options = {}) {
     const showElectrons = options.showElectrons !== false;
-    const highlight = options.highlight || false;
     const opacity = options.opacity !== undefined ? options.opacity : 1.0;
 
     ctx.save();
     ctx.globalAlpha = opacity;
     ctx.translate(cx, cy);
 
-    // Si es una incógnita cuántica "?"
     if (this.isUnknown) {
       this.drawUnknown(ctx);
       ctx.restore();
       return;
     }
 
-    // Si es radiación gamma (fotón)
     if (this.entity.symbol === 'γ' || (this.z === 0 && this.a === 0)) {
       this.drawGammaPhoton(ctx);
       ctx.restore();
       return;
     }
 
-    // Si es partícula beta (electrón o positrón solitario)
     if (this.entity.id === 'beta_minus' || this.entity.id === 'beta_plus' || (this.a === 0 && Math.abs(this.z) === 1)) {
       this.drawBetaParticle(ctx, this.z > 0);
       ctx.restore();
       return;
     }
 
-    // 1. Dibujar órbitas y electrones si está activado
+    // 1. Órbitas y electrones
     if (showElectrons && this.electronShells.length > 0 && !this.isParticle) {
       this.drawElectrons(ctx);
     }
 
-    // 2. Halo cuántico del núcleo
+    // 2. Halo cuántico suave
     const totalNucleons = this.protonsCount + this.neutronsCount;
     const haloRadius = Math.max(16, 7 * Math.cbrt(Math.max(1, totalNucleons)) * 1.6);
 
     const haloGrad = ctx.createRadialGradient(0, 0, 2, 0, 0, haloRadius * 1.3);
-    haloGrad.addColorStop(0, 'rgba(100, 180, 255, 0.25)');
-    haloGrad.addColorStop(0.6, 'rgba(64, 120, 255, 0.08)');
-    haloGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    haloGrad.addColorStop(0, 'rgba(0, 145, 63, 0.12)');
+    haloGrad.addColorStop(0.6, 'rgba(0, 145, 63, 0.03)');
+    haloGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = haloGrad;
     ctx.beginPath();
     ctx.arc(0, 0, haloRadius * 1.3, 0, Math.PI * 2);
     ctx.fill();
 
-    // 3. Dibujar nucleones ordenados por eje Z (profundidad 3D simulada)
+    // 3. Nucleones 3D
     const cosRot = Math.cos(this.rotationAngle);
     const sinRot = Math.sin(this.rotationAngle);
 
     const projected = this.nucleons.map(n => {
-      // Rotación 3D alrededor del eje Y
       const rotX = n.x * cosRot - n.z * sinRot;
       const rotZ = n.x * sinRot + n.z * cosRot;
       return {
@@ -222,24 +192,19 @@ export class VisualAtom {
       };
     });
 
-    // Ordenar de atrás hacia adelante para efecto de oclusión 3D
     projected.sort((a, b) => a.z - b.z);
 
     projected.forEach(n => {
       this.drawNucleon(ctx, n.x, n.y, n.z, n.r, n.type);
     });
 
-    // 4. Etiqueta informativa debajo del núcleo
+    // 4. Etiqueta legible de texto
     this.drawLabel(ctx, haloRadius);
 
     ctx.restore();
   }
 
-  /**
-   * Dibuja un solo nucleón (protón o neutrón) con sombreado 3D
-   */
   drawNucleon(ctx, x, y, z, baseR, type) {
-    // Escala de profundidad
     const depthScale = 0.85 + (z + 20) / 100 * 0.3;
     const r = Math.max(3, baseR * depthScale);
 
@@ -250,17 +215,17 @@ export class VisualAtom {
     );
 
     if (type === 'proton') {
-      // Protón: Rojo / Carmesí brillante con reflejo
-      grad.addColorStop(0, '#ff9999');
-      grad.addColorStop(0.3, '#ff3b30');
-      grad.addColorStop(0.85, '#b30006');
-      grad.addColorStop(1, '#590003');
+      // Protón: Rojo brillante
+      grad.addColorStop(0, '#ffa39e');
+      grad.addColorStop(0.3, '#ff4d4f');
+      grad.addColorStop(0.85, '#dc2626');
+      grad.addColorStop(1, '#991b1b');
     } else {
-      // Neutrón: Celeste / Azul pizarra neutro con reflejo
-      grad.addColorStop(0, '#c7e9ff');
-      grad.addColorStop(0.3, '#38a3ff');
-      grad.addColorStop(0.85, '#0052a3');
-      grad.addColorStop(1, '#00254d');
+      // Neutrón: Azul cielo / pizarra
+      grad.addColorStop(0, '#bae6fd');
+      grad.addColorStop(0.3, '#38bdf8');
+      grad.addColorStop(0.85, '#0284c7');
+      grad.addColorStop(1, '#075985');
     }
 
     ctx.fillStyle = grad;
@@ -268,9 +233,9 @@ export class VisualAtom {
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
 
-    // Símbolo sutil en la superficie si hay suficiente tamaño
+    // Símbolo sutil blanco
     if (r >= 5.5) {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.fillStyle = '#ffffff';
       ctx.font = `bold ${Math.round(r * 1.1)}px system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -280,19 +245,15 @@ export class VisualAtom {
     ctx.restore();
   }
 
-  /**
-   * Dibuja las órbitas y los electrones orbitando
-   */
   drawElectrons(ctx) {
     this.electronShells.forEach((shell, sIdx) => {
-      // Órbita
+      // Órbita suave
       ctx.beginPath();
       ctx.ellipse(0, 0, shell.radius, shell.radius * 0.45, (sIdx * 35 * Math.PI) / 180, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(100, 200, 255, 0.18)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(0, 104, 55, 0.15)';
+      ctx.lineWidth = 1.2;
       ctx.stroke();
 
-      // Electrones en esta órbita
       const angles = this.electronAngles[sIdx] || [];
       const tilt = (sIdx * 35 * Math.PI) / 180;
       const cosT = Math.cos(tilt);
@@ -301,83 +262,69 @@ export class VisualAtom {
       angles.forEach(ang => {
         const uX = Math.cos(ang) * shell.radius;
         const uY = Math.sin(ang) * (shell.radius * 0.45);
-        // Rotar según la inclinación orbital
         const ex = uX * cosT - uY * sinT;
         const ey = uX * sinT + uY * cosT;
 
-        // Brillo del electrón
-        const eGrad = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, 4);
-        eGrad.addColorStop(0, '#ffffff');
-        eGrad.addColorStop(0.4, '#ffd60a');
-        eGrad.addColorStop(1, 'rgba(255, 214, 10, 0)');
+        // Brillo del electrón en ámbar
+        const eGrad = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, 5);
+        eGrad.addColorStop(0, '#fef08a');
+        eGrad.addColorStop(0.4, '#eab308');
+        eGrad.addColorStop(1, 'rgba(234, 179, 8, 0)');
 
         ctx.fillStyle = eGrad;
         ctx.beginPath();
-        ctx.arc(ex, ey, 4.5, 0, Math.PI * 2);
+        ctx.arc(ex, ey, 5, 0, Math.PI * 2);
         ctx.fill();
 
-        // Núcleo del electrón
-        ctx.fillStyle = '#fffae0';
+        ctx.fillStyle = '#b45309';
         ctx.beginPath();
-        ctx.arc(ex, ey, 2, 0, Math.PI * 2);
+        ctx.arc(ex, ey, 2.5, 0, Math.PI * 2);
         ctx.fill();
       });
     });
   }
 
-  /**
-   * Dibuja la incógnita cuántica con una esfera de probabilidad pulsante
-   */
   drawUnknown(ctx) {
     const pulse = 1 + Math.sin(Date.now() * 0.005) * 0.08;
     const r = 28 * pulse;
 
     const grad = ctx.createRadialGradient(0, 0, 4, 0, 0, r);
-    grad.addColorStop(0, 'rgba(191, 90, 242, 0.9)');
-    grad.addColorStop(0.6, 'rgba(142, 68, 173, 0.5)');
-    grad.addColorStop(1, 'rgba(142, 68, 173, 0)');
+    grad.addColorStop(0, '#ede9fe');
+    grad.addColorStop(0.6, '#ddd6fe');
+    grad.addColorStop(1, 'rgba(221, 214, 254, 0)');
 
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(0, 0, r, 0, Math.PI * 2);
     ctx.fill();
 
-    // Borde brillante punteado
     ctx.save();
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = '#e0aaff';
+    ctx.strokeStyle = '#7c3aed';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(0, 0, 24 * pulse, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
 
-    // Signo de interrogación
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#6d28d9';
     ctx.font = 'bold 26px "Fira Code", monospace, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('?', 0, 0);
 
-    // Etiqueta
-    ctx.font = '12px system-ui, sans-serif';
-    ctx.fillStyle = '#e0aaff';
+    ctx.font = '700 12px system-ui, sans-serif';
+    ctx.fillStyle = '#7c3aed';
     ctx.fillText('Incógnita', 0, 38);
   }
 
-  /**
-   * Dibuja un fotón de radiación gamma (onda electromagnética animada)
-   */
   drawGammaPhoton(ctx) {
     const t = Date.now() * 0.01;
     ctx.save();
 
-    // Ondulación sinusoidal
     ctx.beginPath();
-    ctx.strokeStyle = '#ffd60a';
+    ctx.strokeStyle = '#d97706';
     ctx.lineWidth = 3;
-    ctx.shadowColor = '#ffeaa7';
-    ctx.shadowBlur = 12;
 
     const len = 40;
     for (let x = -len; x <= len; x += 2) {
@@ -387,21 +334,18 @@ export class VisualAtom {
     }
     ctx.stroke();
 
-    ctx.fillStyle = '#ffd60a';
+    ctx.fillStyle = '#b45309';
     ctx.font = 'bold 20px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('γ', 0, -18);
 
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.fillStyle = '#475569';
     ctx.fillText('Fotón Gamma', 0, 24);
 
     ctx.restore();
   }
 
-  /**
-   * Dibuja una partícula beta (electrón o positrón libre)
-   */
   drawBetaParticle(ctx, isPositron = false) {
     const t = Date.now() * 0.006;
     const r = 8 + Math.sin(t) * 1.5;
@@ -409,13 +353,13 @@ export class VisualAtom {
     ctx.save();
     const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, r * 2);
     if (isPositron) {
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.3, '#ff2d55');
-      grad.addColorStop(1, 'rgba(255, 45, 85, 0)');
+      grad.addColorStop(0, '#fef2f2');
+      grad.addColorStop(0.4, '#ef4444');
+      grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
     } else {
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.3, '#00d2ff');
-      grad.addColorStop(1, 'rgba(0, 210, 255, 0)');
+      grad.addColorStop(0, '#f0f9ff');
+      grad.addColorStop(0.4, '#0284c7');
+      grad.addColorStop(1, 'rgba(2, 132, 199, 0)');
     }
 
     ctx.fillStyle = grad;
@@ -423,35 +367,30 @@ export class VisualAtom {
     ctx.arc(0, 0, r * 2, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = isPositron ? '#ff2d55' : '#00d2ff';
+    ctx.fillStyle = isPositron ? '#dc2626' : '#0369a1';
     ctx.beginPath();
     ctx.arc(0, 0, 5, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = isPositron ? '#991b1b' : '#075985';
     ctx.font = 'bold 16px system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(isPositron ? 'β⁺' : 'β⁻', 0, -14);
 
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.fillStyle = '#475569';
     ctx.fillText(isPositron ? 'Positrón' : 'Electrón (β⁻)', 0, 22);
 
     ctx.restore();
   }
 
-  /**
-   * Dibuja etiquetas de texto debajo del elemento (símbolo nuclear, nombre, p y e)
-   */
   drawLabel(ctx, haloRadius) {
     const yOffset = Math.max(haloRadius + 14, 46);
-
-    // Multiplicador si count > 1 (ej. "3 n")
     const countPrefix = this.count > 1 ? `${this.count} × ` : '';
 
-    // Símbolo nuclear enriquecido con superíndice (A) y subíndice (Z)
-    ctx.font = 'bold 15px system-ui, -apple-system, sans-serif';
-    ctx.fillStyle = '#f8fafc';
+    // Símbolo en negrita oscura
+    ctx.font = 'bold 16px system-ui, -apple-system, sans-serif';
+    ctx.fillStyle = '#0f172a';
     ctx.textAlign = 'center';
 
     let displaySymbol = `${countPrefix}${this.symbol}`;
@@ -460,16 +399,17 @@ export class VisualAtom {
     }
     ctx.fillText(displaySymbol, 0, yOffset);
 
-    // Nombre y conteo de protones y neutrones/electrones
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.fillStyle = '#94a3b8';
+    // Nombre y conteo de protones, neutrones y electrones
+    ctx.font = '600 12px system-ui, sans-serif';
+    ctx.fillStyle = '#006837';
 
     if (this.isParticle) {
-      ctx.fillText(this.name, 0, yOffset + 14);
+      ctx.fillText(this.name, 0, yOffset + 15);
     } else {
-      ctx.fillText(`${this.name}`, 0, yOffset + 14);
+      ctx.fillText(`${this.name}`, 0, yOffset + 15);
+      ctx.font = '500 11px system-ui, sans-serif';
       ctx.fillStyle = '#64748b';
-      ctx.fillText(`p⁺: ${this.protonsCount}  |  n⁰: ${this.neutronsCount}  |  e⁻: ${this.electronsCount}`, 0, yOffset + 27);
+      ctx.fillText(`p⁺: ${this.protonsCount}  |  n⁰: ${this.neutronsCount}  |  e⁻: ${this.electronsCount}`, 0, yOffset + 28);
     }
   }
 }

@@ -1,10 +1,11 @@
 /* ==========================================================================
-   COMPONENTE: REACCIÓN EDITABLE (INPUTS, NUCLEIDOS, BOTONES)
+   COMPONENTE: REACCIÓN NUCLEAR EDITABLE (TEMA SUAVE BLANCO Y VERDE FIME)
    ========================================================================== */
 
 .reaction-builder-container {
-  padding: 1.5rem;
+  padding: 1.5rem 1.75rem;
   margin-bottom: 1.5rem;
+  background: #ffffff;
 }
 
 .reaction-builder-header {
@@ -19,40 +20,44 @@
 .reaction-title-badge {
   font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--cyan-primary);
+  letter-spacing: 0.02em;
+  color: var(--fime-green-dark);
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
+.reaction-title-badge svg {
+  color: var(--fime-green-light);
+}
+
 .reaction-actions-top {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
-/* Tablero principal de la reacción: Reactivos -> Productos */
+/* Tablero de la Reacción */
 .reaction-board {
   display: flex;
   align-items: stretch;
   justify-content: center;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 1rem 0;
+  padding: 0.75rem 0;
 }
 
 .reaction-side {
   flex: 1;
   min-width: 290px;
-  background: rgba(15, 23, 42, 0.4);
-  border: 1px dashed var(--border-color);
+  background: #f8fafc;
+  border: 1.5px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 1.25rem 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  box-shadow: var(--shadow-xs);
 }
 
 .reaction-side-header {
@@ -60,7 +65,7 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-secondary);
 }
 
@@ -70,81 +75,94 @@
   gap: 0.85rem;
 }
 
-/* Tarjeta individual de nucleido o partícula */
+/* Tarjeta individual de nucleido */
 .entity-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  background: #ffffff;
+  border: 1.5px solid var(--border-color);
   border-radius: var(--radius-md);
   padding: 0.75rem 0.85rem;
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.18s ease;
   position: relative;
 }
 
 .entity-card:hover {
-  border-color: var(--cyan-primary);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+  border-color: var(--fime-green-light);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
 }
 
 .entity-card.is-unknown {
-  border-color: var(--violet-quantum);
-  background: rgba(147, 51, 234, 0.12);
+  border-color: var(--purple-quantum);
+  background: var(--purple-soft);
 }
 
-/* Bloque numérico estilo notación nuclear (A arriba, Z abajo) */
+/* Bloque numérico: A arriba, Z abajo */
 .nuclear-notation-inputs {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   width: 44px;
 }
 
 .nuclear-input {
   width: 100%;
-  height: 22px;
+  height: 24px;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   padding: 0;
-  border-radius: 4px;
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  border: 1.5px solid var(--border-color);
   color: var(--text-primary);
+  transition: all 0.15s;
+}
+
+.nuclear-input:hover {
+  background: #ffffff;
 }
 
 .nuclear-input-a {
-  color: #38bdf8;
+  color: #0369a1;
+  background: #f0f9ff;
+  border-color: #bae6fd;
 }
 
 .nuclear-input-z {
-  color: #f87171;
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: #fecaca;
 }
 
 /* Símbolo grande interactivo */
 .symbol-button {
-  min-width: 44px;
-  height: 48px;
+  min-width: 48px;
+  height: 50px;
   padding: 0 0.5rem;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  color: #ffffff;
-  font-size: 1.25rem;
+  background: var(--fime-green-soft);
+  border: 1.5px solid var(--fime-green-border);
+  border-radius: var(--radius-md);
+  color: var(--fime-green-dark);
+  font-size: 1.3rem;
   font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.18s ease;
 }
 
 .symbol-button:hover {
-  background: rgba(56, 189, 248, 0.25);
-  border-color: var(--cyan-primary);
-  box-shadow: 0 0 10px var(--cyan-glow);
+  background: var(--fime-green-light);
+  color: #ffffff;
+  border-color: var(--fime-green-light);
+  box-shadow: 0 4px 10px rgba(0, 104, 55, 0.25);
+  transform: scale(1.05);
 }
 
 .entity-info {
@@ -156,8 +174,8 @@
 }
 
 .entity-name {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -165,8 +183,12 @@
 }
 
 .entity-meta {
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .entity-controls {
@@ -176,27 +198,29 @@
 }
 
 .entity-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid transparent;
+  background: #f1f5f9;
+  border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  transition: all 0.15s;
 }
 
 .entity-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
+  background: var(--fime-green-soft);
+  color: var(--fime-green-dark);
+  border-color: var(--fime-green-light);
 }
 
 .entity-btn-delete:hover {
-  background: rgba(239, 68, 68, 0.2);
-  color: #ef4444;
-  border-color: rgba(239, 68, 68, 0.4);
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fca5a5;
 }
 
 /* Divisor central con botón Invertir y flecha */
@@ -210,65 +234,70 @@
 }
 
 .reaction-arrow-badge {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: var(--radius-full);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  background: #ffffff;
+  border: 2px solid var(--fime-green-border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  color: var(--cyan-primary);
-  box-shadow: 0 0 16px var(--cyan-glow);
+  font-size: 1.6rem;
+  color: var(--fime-green-light);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-swap {
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--cyan-primary);
-  border: 1px solid var(--border-color);
-  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: var(--fime-green-dark);
+  border: 1.5px solid var(--fime-green-border);
+  padding: 0.45rem 0.85rem;
   border-radius: var(--radius-md);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
+  box-shadow: var(--shadow-xs);
+  transition: all 0.18s;
 }
 
 .btn-swap:hover {
-  background: rgba(56, 189, 248, 0.25);
-  border-color: var(--cyan-primary);
+  background: var(--fime-green-soft);
+  border-color: var(--fime-green-light);
   transform: scale(1.05);
 }
 
 .btn-add-entity {
   width: 100%;
-  padding: 0.55rem;
-  background: rgba(56, 189, 248, 0.07);
-  border: 1px dashed var(--border-color);
+  padding: 0.65rem;
+  background: #ffffff;
+  border: 1.5px dashed var(--border-color);
   border-radius: var(--radius-md);
-  color: var(--cyan-primary);
-  font-size: 0.85rem;
+  color: var(--fime-green-light);
+  font-size: 0.88rem;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  transition: all 0.18s;
 }
 
 .btn-add-entity:hover {
-  background: rgba(56, 189, 248, 0.15);
-  border-color: var(--cyan-primary);
+  background: var(--fime-green-soft);
+  border-color: var(--fime-green-light);
+  color: var(--fime-green-dark);
 }
 
 .btn-solve-unknown {
-  background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(147, 51, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+  border: none;
 }
 
 .btn-solve-unknown:hover {
-  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+  background: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.35);
 }
