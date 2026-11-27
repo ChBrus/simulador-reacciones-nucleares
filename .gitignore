@@ -1,0 +1,6 @@
+# Obsidian ignore
+.trash/
+.obsidian/
+
+# Temporary files
+*.tmp
