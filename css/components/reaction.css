@@ -1,0 +1,274 @@
+/* ==========================================================================
+   COMPONENTE: REACCIÓN EDITABLE (INPUTS, NUCLEIDOS, BOTONES)
+   ========================================================================== */
+
+.reaction-builder-container {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.reaction-builder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.reaction-title-badge {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--cyan-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reaction-actions-top {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Tablero principal de la reacción: Reactivos -> Productos */
+.reaction-board {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+}
+
+.reaction-side {
+  flex: 1;
+  min-width: 290px;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reaction-side-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.entities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Tarjeta individual de nucleido o partícula */
+.entity-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.entity-card:hover {
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+}
+
+.entity-card.is-unknown {
+  border-color: var(--violet-quantum);
+  background: rgba(147, 51, 234, 0.12);
+}
+
+/* Bloque numérico estilo notación nuclear (A arriba, Z abajo) */
+.nuclear-notation-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 44px;
+}
+
+.nuclear-input {
+  width: 100%;
+  height: 22px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.nuclear-input-a {
+  color: #38bdf8;
+}
+
+.nuclear-input-z {
+  color: #f87171;
+}
+
+/* Símbolo grande interactivo */
+.symbol-button {
+  min-width: 44px;
+  height: 48px;
+  padding: 0 0.5rem;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.symbol-button:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+.entity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.entity-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.entity-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.entity-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.entity-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.entity-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.entity-btn-delete:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+/* Divisor central con botón Invertir y flecha */
+.reaction-center-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem;
+}
+
+.reaction-arrow-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--cyan-primary);
+  box-shadow: 0 0 16px var(--cyan-glow);
+}
+
+.btn-swap {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cyan-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.btn-swap:hover {
+  background: rgba(56, 189, 248, 0.25);
+  border-color: var(--cyan-primary);
+  transform: scale(1.05);
+}
+
+.btn-add-entity {
+  width: 100%;
+  padding: 0.55rem;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--cyan-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-add-entity:hover {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: var(--cyan-primary);
+}
+
+.btn-solve-unknown {
+  background: linear-gradient(135deg, #9333ea 0%, #6b21a8 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(147, 51, 234, 0.3);
+}
+
+.btn-solve-unknown:hover {
+  background: linear-gradient(135deg, #a855f7 0%, #9333ea 100%);
+  box-shadow: 0 0 16px rgba(168, 85, 247, 0.5);
+}

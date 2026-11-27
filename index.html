@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reacciones Nucleares | Simulador</title>
+  <meta name="description" content="Simulador interactivo de reacciones nucleares para Física Moderna - FIME UANL. Verificación de leyes de conservación, cálculo del valor Q, notación abreviada y visualización cuántica en Canvas.">
+  
+  <!-- Tipografía Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos Modulares -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/reaction.css">
+  <link rel="stylesheet" href="css/components/canvas.css">
+  <link rel="stylesheet" href="css/components/analysis.css">
+  <link rel="stylesheet" href="css/components/periodic-table.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header Principal -->
+    <header class="app-header glass-panel">
+      <div class="brand-section">
+        <div class="brand-logo" title="Simulador de Física Nuclear">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(90 12 12)"></ellipse>
+            <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(150 12 12)"></ellipse>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Reacciones Nucleares | Simulador</h1>
+          <p class="brand-subtitle">
+            <span>Física Moderna</span> • 
+            <span>FIME UANL</span> • 
+            <span>Dr. Aldo Raudel Martínez Moreno</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="preset-dropdown">
+          <select id="preset-selector" class="preset-select" title="Cargar Problema o Reacción de Ejemplo">
+            <option value="" disabled selected>⚡ Cargar Problema / Ejemplo...</option>
+            <optgroup label="Problemas de Clase (Presentación FIME)">
+              <option value="prob-1">Problema 1: Rutherford (¹⁴₇N + ⁴₂He → ¹₁H + ?)</option>
+              <option value="prob-2">Problema 2: Identificar bala (¹⁰₅B + ? → ¹³₆C + ¹₁H)</option>
+              <option value="prob-3">Problema 3: Forma abreviada (²⁷₁₃Al + ¹₀n → ²⁴₁₁Na + ⁴₂He)</option>
+              <option value="prob-4">Problema 4: Completar con forma abr. [²⁷₁₃Al(α, n)Y]</option>
+              <option value="prob-5">Problema 5: ¿Es isótopo? [¹⁶₈O(d, p)¹⁷₈O]</option>
+            </optgroup>
+            <optgroup label="Reacciones Famosas">
+              <option value="fusion-dt">Fusión Deuterio-Tritio (²₁H + ³₁H → ⁴₂He + ¹₀n)</option>
+              <option value="fission-u235">Fisión del Uranio-235 (²³⁵₉₂U + ¹₀n → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3¹₀n)</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <button id="btn-team-info" class="btn-secondary" title="Ver integrantes del equipo y créditos">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          Equipo 3
+        </button>
+      </div>
+    </header>
+
+    <!-- Editor Interactivo de la Reacción -->
+    <section class="reaction-builder-container glass-panel">
+      <div class="reaction-builder-header">
+        <div class="reaction-title-badge">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          Ecuación Nuclear Editable
+        </div>
+        <div class="reaction-actions-top">
+          <button id="btn-solve-unknown" class="glow-btn btn-solve-unknown" title="Resolver incógnita o balancear automáticamente">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Resolver Incógnita (?)
+          </button>
+          <button id="btn-add-unknown" class="btn-secondary" title="Añadir una incógnita '?' a la reacción">
+            + Añadir Incógnita (?)
+          </button>
+          <button id="btn-swap-sides-top" class="btn-secondary" title="Invertir reactivos y productos">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            Invertir Reacción
+          </button>
+        </div>
+      </div>
+
+      <!-- Tablero Reactivos -> Productos -->
+      <div class="reaction-board">
+        <!-- Reactivos (Lado Izquierdo) -->
+        <div class="reaction-side">
+          <div class="reaction-side-header">
+            <span>REACTIVOS (Blanco + Proyectil)</span>
+            <span id="reactants-summary-badge" class="badge badge-info">ΣZ: 0 | ΣA: 0</span>
+          </div>
+
+          <div id="reactants-list" class="entities-list">
+            <!-- Renderizado dinámico desde JS -->
+          </div>
+
+          <button id="btn-add-reactant" class="btn-add-entity">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Añadir Reactivo
+          </button>
+        </div>
+
+        <!-- Divisor Central con Flecha e Inversión -->
+        <div class="reaction-center-divider">
+          <button id="btn-swap-reaction" class="btn-swap" title="Invertir reactivos y productos">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            Invertir
+          </button>
+          <div class="reaction-arrow-badge" title="Sentido de la reacción">→</div>
+        </div>
+
+        <!-- Productos (Lado Derecho) -->
+        <div class="reaction-side">
+          <div class="reaction-side-header">
+            <span>PRODUCTOS (Núcleo + Partícula)</span>
+            <span id="products-summary-badge" class="badge badge-info">ΣZ: 0 | ΣA: 0</span>
+          </div>
+
+          <div id="products-list" class="entities-list">
+            <!-- Renderizado dinámico desde JS -->
+          </div>
+
+          <button id="btn-add-product" class="btn-add-entity">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Añadir Producto
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualizador Canvas -->
+    <section class="canvas-section glass-panel">
+      <div class="canvas-toolbar">
+        <div class="canvas-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Simulación Visual en Canvas
+        </div>
+
+        <div class="canvas-controls-group">
+          <button id="btn-animate-reaction" class="glow-btn" title="Simular colisión y transmutación">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            Animar Reacción
+          </button>
+
+          <button id="btn-pause-canvas" class="btn-secondary" title="Pausar o reanudar animación">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            Pausar
+          </button>
+
+          <button id="btn-reset-canvas" class="btn-secondary" title="Reiniciar posiciones visuales">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Reiniciar
+          </button>
+
+          <label class="switch-label" title="Mostrar u ocultar los orbitales y electrones">
+            <input type="checkbox" id="toggle-electrons" class="switch-input" checked>
+            Electrones (e⁻)
+          </label>
+
+          <select id="speed-selector" class="preset-select" style="padding: 0.45rem 1.6rem 0.45rem 0.6rem; font-size: 0.82rem;" title="Velocidad de simulación">
+            <option value="0.5">0.5x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="2.0">2.0x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lienzo Canvas -->
+      <div class="canvas-wrapper">
+        <canvas id="reaction-canvas"></canvas>
+      </div>
+
+      <!-- Leyenda de partículas visuales -->
+      <div class="canvas-legend">
+        <div class="legend-item">
+          <span class="legend-dot proton"></span>
+          <span>Protón (p⁺ / Rojo)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot neutron"></span>
+          <span>Neutrón (n⁰ / Celeste)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot electron"></span>
+          <span>Electrón (e⁻ / Amarillo)</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot gamma"></span>
+          <span>Fotón Gamma (γ / Energía)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de Análisis Físico y Leyes de Conservación -->
+    <section class="analysis-container">
+      <!-- Tarjeta 1: Principios de Conservación -->
+      <div class="analysis-card glass-panel">
+        <div class="analysis-card-title">
+          <span>Leyes de Conservación</span>
+          <span id="overall-status-badge" class="badge badge-success">✓ Balanceada</span>
+        </div>
+
+        <div class="conservation-grid">
+          <!-- Carga Z -->
+          <div class="conservation-row">
+            <div class="conservation-label">
+              <span class="conservation-name">1. Conservación de Carga (Z)</span>
+              <span class="conservation-formula">ΣZ inicial = ΣZ final</span>
+            </div>
+            <div class="conservation-values">
+              <span id="charge-status-badge" class="conservation-badge badge-success">0 = 0 ✓</span>
+            </div>
+          </div>
+
+          <!-- Nucleones A -->
+          <div class="conservation-row">
+            <div class="conservation-label">
+              <span class="conservation-name">2. Conservación de Nucleones (A)</span>
+              <span class="conservation-formula">ΣA inicial = ΣA final</span>
+            </div>
+            <div class="conservation-values">
+              <span id="mass-num-status-badge" class="conservation-badge badge-success">0 = 0 ✓</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clasificación de la Reacción -->
+        <div id="reaction-classification-box" class="q-explanation">
+          <strong>Resultado:</strong> <span id="reaction-classification-text">Cargando...</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Valor Q y Energía -->
+      <div class="analysis-card glass-panel">
+        <div class="analysis-card-title">
+          <span>Valor Q (Energía Nuclear)</span>
+          <span class="badge badge-info">1 u = 931.5 MeV</span>
+        </div>
+
+        <div class="q-value-display">
+          <div class="q-main-metric">
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">VALOR ENERGÉTICO Q</div>
+              <div id="q-value-number" class="q-value-number exoergic">+0.000 MeV</div>
+            </div>
+            <span id="q-nature-badge" class="badge badge-success">Exoérgica</span>
+          </div>
+
+          <div class="mass-breakdown">
+            <span>Masa inicial: <strong id="m-initial-val">0.0000 u</strong></span>
+            <span>Masa final: <strong id="m-final-val">0.0000 u</strong></span>
+          </div>
+
+          <p id="q-explanation-text" class="q-explanation exoergic">
+            La masa de los reactivos se convierte en energía cinética y radiación según la equivalencia masa-energía de Einstein ΔE = Δm · c².
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Notación Abreviada X(x, y)Y -->
+      <div class="analysis-card glass-panel">
+        <div class="analysis-card-title">
+          <span>Forma Abreviada</span>
+          <span class="badge badge-amber">Fórmula: X (x, y) Y</span>
+        </div>
+
+        <div id="short-notation-container" class="short-notation-box">
+          <div id="short-notation-text" class="short-notation-formula">¹⁴₇N (α, p) ¹⁷₈O</div>
+          <div class="short-notation-legend">
+            <span><strong>X (Blanco):</strong> <span id="not-target">-</span></span>
+            <span><strong>x (Bala):</strong> <span id="not-bullet">-</span></span>
+            <span><strong>y (Emitida):</strong> <span id="not-emitted">-</span></span>
+            <span><strong>Y (Núcleo):</strong> <span id="not-residual">-</span></span>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--cyan-primary); font-style: italic; margin-top: 0.2rem;" id="spoken-notation-text">
+            "Nitrógeno-14 bombardeado con alfa, emite un protón y produce oxígeno-17"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Elegante -->
+    <footer style="text-align: center; font-size: 0.8rem; color: var(--text-muted); margin-top: 2rem;">
+      <p>Simulador de Reacciones Nucleares • Materia: Física Moderna • Facultad de Ingeniería Mecánica y Eléctrica (FIME - UANL)</p>
+      <p style="margin-top: 4px;">Equipo: Jesús Jared Quiñones Fuentes (2106450) • Violeta Anahí González Pérez (2143482) • Christopher Bruno Carrillo Pulido (2271575)</p>
+    </footer>
+  </div>
+
+  <!-- MODAL: TABLA PERIÓDICA INTERACTIVA -->
+  <div id="periodic-modal" class="modal-backdrop">
+    <div class="periodic-modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+            Tabla Periódica & Partículas Subatómicas
+          </div>
+          <div class="modal-subtitle">Haz clic en cualquier elemento o partícula para insertarlo en la reacción</div>
+        </div>
+
+        <div class="modal-search-wrap">
+          <input type="text" id="element-search" class="element-search-input" placeholder="🔍 Buscar elemento...">
+          <button id="btn-close-modal" class="modal-close-btn">&times;</button>
+        </div>
+      </div>
+
+      <!-- Barra de Partículas Rápidas -->
+      <div class="particles-quick-bar">
+        <span class="particles-bar-label">Partículas Rápidas:</span>
+        <button class="particle-chip" data-particle="alpha">
+          <span class="chip-symbol">α</span> Partícula Alfa (⁴₂He)
+        </button>
+        <button class="particle-chip" data-particle="proton">
+          <span class="chip-symbol">p</span> Protón (¹₁H)
+        </button>
+        <button class="particle-chip" data-particle="neutron">
+          <span class="chip-symbol">n</span> Neutrón (¹₀n)
+        </button>
+        <button class="particle-chip" data-particle="deuteron">
+          <span class="chip-symbol">d</span> Deuterón (²₁H)
+        </button>
+        <button class="particle-chip" data-particle="triton">
+          <span class="chip-symbol">t</span> Tritón (³₁H)
+        </button>
+        <button class="particle-chip" data-particle="beta_minus">
+          <span class="chip-symbol">β⁻</span> Beta menos (⁰₋₁e)
+        </button>
+        <button class="particle-chip" data-particle="beta_plus">
+          <span class="chip-symbol">β⁺</span> Beta más (⁰₊₁e)
+        </button>
+        <button class="particle-chip" data-particle="gamma">
+          <span class="chip-symbol">γ</span> Fotón Gamma (⁰₀γ)
+        </button>
+      </div>
+
+      <!-- Cuadrícula Periódica (18 columnas) -->
+      <div class="periodic-table-wrapper">
+        <div id="periodic-grid" class="periodic-grid">
+          <!-- Celdas renderizadas dinámicamente desde JS -->
+        </div>
+      </div>
+
+      <!-- Pie del Modal con Previsualización -->
+      <div class="modal-footer">
+        <div class="preview-info">
+          <div id="preview-symbol" class="preview-symbol-big">H</div>
+          <div class="preview-details">
+            <strong id="preview-name">Hidrógeno</strong> (Z = <span id="preview-z">1</span>, A común = <span id="preview-a">1</span>, Masa = <span id="preview-mass">1.008 u</span>)
+            <div id="preview-cat" style="font-size: 0.75rem; color: var(--cyan-primary);">No metal</div>
+          </div>
+        </div>
+        <button id="btn-select-element" class="glow-btn">
+          Insertar Elemento
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INFORMACIÓN DEL EQUIPO FIME -->
+  <div id="team-modal" class="team-modal-backdrop">
+    <div class="team-card">
+      <div class="team-card-header">
+        <h3 style="font-size: 1.2rem; color: #ffffff;">Física Moderna • Equipo 3</h3>
+        <button id="btn-close-team" class="team-close-btn">&times;</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
+        Facultad de Ingeniería Mecánica y Eléctrica (FIME)<br>
+        Universidad Autónoma de Nuevo León (UANL)<br>
+        <strong>Docente:</strong> Dr. Aldo Raudel Martínez Moreno • <strong>Grupo:</strong> 027
+      </p>
+
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th>Nombre del Alumno</th>
+            <th>Matrícula</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Jesús Jared Quiñones Fuentes</td>
+            <td><strong>2106450</strong></td>
+          </tr>
+          <tr>
+            <td>Violeta Anahí González Pérez</td>
+            <td><strong>2143482</strong></td>
+          </tr>
+          <tr>
+            <td>Christopher Bruno Carrillo Pulido</td>
+            <td><strong>2271575</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 1.25rem; text-align: right;">
+        <button id="btn-close-team-btn" class="glow-btn">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Principal Modular -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

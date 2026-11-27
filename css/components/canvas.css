@@ -1,0 +1,148 @@
+/* ==========================================================================
+   COMPONENTE: CANVAS VISUAL DE REACCIONES Y CONTROLES
+   ========================================================================== */
+
+.canvas-section {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.canvas-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--cyan-primary);
+}
+
+.canvas-controls-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.canvas-wrapper {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8), 0 4px 20px rgba(0, 0, 0, 0.4);
+  background: #070b14;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+#reaction-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+}
+
+#reaction-canvas:active {
+  cursor: grabbing;
+}
+
+/* Leyenda inferior de partículas */
+.canvas-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+}
+
+.legend-dot.proton {
+  background: radial-gradient(circle, #ff6b6b 20%, #b30006 100%);
+  box-shadow: 0 0 6px rgba(255, 59, 48, 0.6);
+}
+
+.legend-dot.neutron {
+  background: radial-gradient(circle, #70b8ff 20%, #0052a3 100%);
+  box-shadow: 0 0 6px rgba(0, 132, 255, 0.6);
+}
+
+.legend-dot.electron {
+  background: radial-gradient(circle, #ffeaa7 20%, #ffd60a 100%);
+  box-shadow: 0 0 6px rgba(255, 214, 10, 0.6);
+}
+
+.legend-dot.gamma {
+  background: linear-gradient(90deg, #ffd60a, #ff3b30);
+}
+
+/* Toggle Switch para Electrones */
+.switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch-input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-full);
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.switch-input::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  background: #ffffff;
+  transition: transform 0.2s;
+}
+
+.switch-input:checked {
+  background: var(--cyan-primary);
+}
+
+.switch-input:checked::before {
+  transform: translateX(16px);
+}
